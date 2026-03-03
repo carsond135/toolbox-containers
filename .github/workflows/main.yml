@@ -10,27 +10,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Login to GitHub Packages Docker Registry
-        uses: docker/login-action@v1
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Debian Bookworm image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v6
         with:
           build-args: version=bookworm-slim
           push: true
           tags: ghcr.io/carsond135/debian-toolbox:bookworm
 
       - name: Build and push Debian Trixie image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v6
         with:
           push: true
           tags: ghcr.io/carsond135/debian-toolbox:trixie
 
       - name: Build and push Ubuntu Questing image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v6
         with:
           build-args: |
             distro=ubuntu
@@ -39,7 +39,7 @@ jobs:
           tags: ghcr.io/carsond135/ubuntu-toolbox:questing
 
       - name: Build and push Ubuntu Resolute image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@v6
         with:
           build-args: |
             distro=ubuntu
